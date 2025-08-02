@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="div1">
+        <h1>Event Bubbling</h1>
+        <p id="para1">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequatur harum eligendi
+            reprehenderit,
+            voluptatibus ea autem dolor laudantium eaque iste sunt repellat officiis cumque repellendus aliquid esse
+            expedita inventore minus neque!</p>
+    </div>
+    <div id="div2">
+        <h1>Event Capturing</h1>
+        <p id="para2">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequatur harum eligendi
+            reprehenderit,
+            voluptatibus ea autem dolor laudantium eaque iste sunt repellat officiis cumque repellendus aliquid esse
+            expedita inventore minus neque!</p>
+    </div>
+    <script>
+        document.getElementById("div1").addEventListener("click", function () {
+            alert("Outer element is clicked")
+        }, false)
+        document.getElementById("para1").addEventListener("click", function () {
+            alert("Inner element is clicked")
+        }, false)
+        // false -> event bubbling by default , first inner element then outer element 
+        document.getElementById("div2").addEventListener("click", function () {
+            alert("Outer element is clicked")
+        }, true)
+        document.getElementById("para2").addEventListener("click", function () {
+            alert("Inner element is clicked")
+        }, true)
+        // true -> event capturing 
+    </script>
+</body>
+
+</html>

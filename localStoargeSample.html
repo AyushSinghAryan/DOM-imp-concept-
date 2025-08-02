@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <input type="text" id="studentInput" placeholder="Enter student name">
+    <button onclick="saveStudent()">Save</button>
+    <button onclick="getStudent()">Get</button>
+
+    <script>
+        function saveStudent() {
+            let studentName = document.getElementById('studentInput').value;
+            localStorage.setItem('studentName', studentName);
+            alert('Student name saved!');
+        }
+
+        function getStudent() {
+            let savedName = localStorage.getItem('studentName');
+            if (savedName) {
+                alert('Saved student name is: ' + savedName);
+            } else {
+                alert('No student name found');
+            }
+        }
+    </script>
+</body>
+
+</html>

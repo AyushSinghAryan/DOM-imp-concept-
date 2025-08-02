@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM </title>
+</head>
+
+<body>
+    <div id="root">
+        <h1 class="header">Learning DOM </h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Velit veniam optio dolore. Impedit quis excepturi
+            atque molestiae natus voluptatum. Et ad itaque veniam voluptates porro eligendi adipisci temporibus
+            consectetur? Culpa?</p>
+        <p class="header">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ratione necessitatibus molestias,
+            tempore
+            perspiciatis aspernatur dolor sed, sit omnis aliquam dolorum accusamus asperiores laudantium unde. Sapiente
+            temporibus rem numquam in magnam!</p>
+        <img src="https://picsum.photos/id/237/200/300" alt="a random img" id="randomImg">
+        <p id="emptyPara"></p>
+    </div>
+    <script>
+        const rootNode = document.getElementById("root");
+        // console.log(rootNode);
+        const paragraphTag = document.getElementsByTagName("p");
+        console.log(paragraphTag);
+        // by className
+        const headerClassELements = document.getElementsByClassName("header");
+        console.log(headerClassELements);
+        // by queryslecetor 
+        const element = document.querySelector("#root");
+        console.log(element);
+        //  single element selecting -> this give you the first element 
+        const selectingSingleElements = document.querySelector(".header");
+        console.log(selectingSingleElements);
+        // selecting all elements 
+        const selectingAllElements = document.querySelectorAll(".header");
+        console.log(selectingAllElements);
+
+        // changing the inner html 
+        const changingTheContent = document.querySelector(".header");
+        changingTheContent.innerHTML = "This is updated text";
+
+        // changing the arttribute 
+        document.getElementById("randomImg").src = "https://picsum.photos/200/300";
+
+        document.getElementById("emptyPara").innerHTML = "<h1>This text is generated </h1>"
+
+
+
+    </script>
+</body>
+
+</html>

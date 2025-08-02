@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creating and Removing HTML Elements</title>
+</head>
+
+<body>
+    <div id="parent">
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Facere ducimus consequatur praesentium libero,
+            voluptate ipsam dicta doloremque enim molestias reiciendis illum, porro explicabo tempora? Reprehenderit aut
+            maiores consectetur harum commodi.</p>
+    </div>
+    <script>
+        // to add a element first we need to create it 
+        const newCreatedElement = document.createElement("p");
+        //    then add some of our message
+        newCreatedElement.innerHTML = "This is a test message";
+        // location where you will add this newly create element , if using class then element will not append 
+        const gettingTheElement = document.getElementById("parent");
+        gettingTheElement.append(newCreatedElement);
+
+    </script>
+</body>
+
+
+</html>

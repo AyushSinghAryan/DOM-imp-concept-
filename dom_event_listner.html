@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM event listner </title>
+</head>
+
+<body>
+    <div id="root">
+        <h1>HI</h1>
+        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aspernatur expedita ipsam porro qui similique
+            laudantium, doloribus sint voluptatibus harum ullam eum at facilis exercitationem! Iure adipisci ad in
+            voluptatum quod!</p>
+
+    </div>
+    <button id="reset">Reset</button>
+    <script>
+        document.querySelector("p").addEventListener('click', clickFunction);
+
+        function clickFunction() {
+            document.querySelector('p').innerText = "Text change hogaya hai ji";
+            document.querySelector('p').style.backgroundColor = "orange";
+            document.querySelector('#root').style.backgroundColor = "green";
+            document.querySelector('#root').style.color = "white";
+        }
+
+        // document.querySelector("button").addEventListener("click", function () {
+        //     console.log("remove");
+        //     // yaha per button key click per ki propertties remove aur hum btn hi pass kar rahe hai 
+        //     // document.querySelector("button").removeEventListener("click", clickFunction);
+        //     document.querySelector("p").removeEventListener("click", clickFunction);
+
+        //     console.log("remove hua kya");
+
+        // })
+        // Remove the event listener on button click
+        document.querySelector("#reset").addEventListener("click", function () {
+            console.log("Trying to remove the event listener...");
+            document.querySelector("p").removeEventListener("click", clickFunction); // Removes the listener from the <p>
+            console.log("Event listener removed from the paragraph.");
+        });
+
+        window.addEventListener('resize', function () {
+            document.querySelector("p").innerText = "on resize text is changed ";
+        })
+
+    </script>
+</body>
+
+</html>

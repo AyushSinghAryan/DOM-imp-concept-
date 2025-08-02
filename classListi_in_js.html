@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>classList Example</title>
+    <style>
+        .highlight {
+            background-color: yellow;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p id="myParagraph">Hover over me to highlight!</p>
+
+    <script>
+        const paragraph = document.getElementById("myParagraph");
+
+        // Add 'highlight' class when mouse enters
+        paragraph.addEventListener("mouseenter", function () {
+            paragraph.classList.add("highlight");
+        });
+
+        // Remove 'highlight' class when mouse leaves
+        paragraph.addEventListener("mouseleave", function () {
+            paragraph.classList.remove("highlight");
+        });
+
+        // Toggle 'highlight' class when paragraph is clicked
+        paragraph.addEventListener("click", function () {
+            paragraph.classList.toggle("highlight");
+        });
+    </script>
+
+</body>
+
+</html>

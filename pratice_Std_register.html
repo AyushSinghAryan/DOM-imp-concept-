@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Student Registration</h1>
+
+    <form id="student-form">
+        <label for="student-id">Student ID</label>
+        <input type="text" id="student-id" required>
+        <br>
+        <label for="student-name">Student name</label>
+        <input type="text" id="student-name" required>
+        <br>
+        <label for="student-class">Student class</label>
+        <input type="text" id="student-class" required>
+        <br>
+        <label for="student-rollNo">Student rollNo</label>
+        <input type="text" id="student-rollNo" required>
+
+        <br>
+        <input type="submit" value="submit">
+
+        <br>
+        <br>
+
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>studentId</th>
+                <th>studentName</th>
+                <th>studentClass</th>
+                <th>studentRollNo</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="student-list"></tbody>
+    </table>
+
+    <script>
+        //  getting data from the form so we add event listner 
+        const studentList = document.getElementById("student-list");
+        document.addEventListener('submit', function (e) {
+            e.preventDefault();
+            // console.log(e);
+            const studentId = document.getElementById("student-id").value.trim();
+            const studentName = document.getElementById("student-name").value.trim();
+            const studentClass = document.getElementById("student-class").value.trim();
+            const studentRollNo = document.getElementById("student-rollNo").value.trim();
+
+            const tableRow = document.createElement("tr");
+
+            const studentIdData = document.createElement("td");
+            studentIdData.textContent = studentId;
+
+            const studentNameData = document.createElement("td");
+            // console.log("std name", studentName);
+            studentNameData.textContent = studentName;
+
+            const studentClassData = document.createElement("td");
+            studentClassData.textContent = studentClass;
+
+            const studentRollNoData = document.createElement("td");
+            studentRollNoData.textContent = studentRollNo;
+
+            // const studentList = document.getElementById("student-list");
+            studentList.appendChild(tableRow);
+            tableRow.appendChild(studentIdData);
+            tableRow.appendChild(studentNameData);
+            tableRow.appendChild(studentClassData);
+            tableRow.appendChild(studentRollNoData);
+
+
+            const actionBtns = document.createElement("td");
+
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete";
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "Edit";
+            actionBtns.appendChild(editBtn);
+            actionBtns.appendChild(deleteBtn);
+            tableRow.appendChild(actionBtns);
+
+
+            deleteBtn.addEventListener('click', function () {
+                console.log("delete.....");
+                studentList.removeChild(tableRow);
+            })
+
+            // edit btn
+            editBtn.addEventListener('click', function () {
+                if (editBtn.textContent === "Edit") {
+
+                    // text nikal kar input mey dalna
+                    studentIdData.innerHTML = `<input type="text" value = "${studentId}">`
+                    studentNameData.innerHTML = `<input type="text" value = "${studentName}">`
+                    studentClassData.innerHTML = `<input type="text" value = "${studentClass}">`
+                    studentRollNoData.innerHTML = `<input type="text" value = "${studentRollNo}">`
+
+
+
+                    editBtn.textContent = "Save";
+                }
+                else {
+                    // now edit value ko nikal kar  set kar
+                    const updateId = studentIdData.querySelector("input").value.trim();
+                    const updateName = studentNameData.querySelector("input").value.trim();
+                    const updateClass = studentClassData.querySelector("input").value.trim();
+                    const updateRollNo = studentRollNoData.querySelector("input").value.trim();
+
+                    studentIdData.textContent = updateId;
+                    studentNameData.textContent = updateName;
+                    studentClassData.textContent = updateClass;
+                    studentRollNoData.textContent = updateRollNo;
+
+                    editBtn.textContent = "Edit";
+                }
+            })
+
+
+
+
+        })
+
+    </script>
+</body>
+
+</html>

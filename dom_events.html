@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            height: 200px;
+            width: 200px;
+            border: 1px solid salmon;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root">
+        <h1>JS DOM Events </h1>
+        <button onclick="changeBGColor()">Submit</button>
+        <div class="container" id="newContainer"> new text</div>
+        <input type="text" name="text" id="text" onchange="changeToUpperCase()">
+    </div>
+    <script>
+        function changeBGColor() {
+            document.querySelector("body").style.backgroundColor = "red";
+        }
+        document.getElementById("newContainer").onmouseover = changeText;
+        document.getElementById("newContainer").onmouseleave = reverseText;
+        function changeText() {
+            document.getElementById("newContainer").innerHTML = "Text changed";
+        }
+        function reverseText() {
+            document.getElementById("newContainer").innerHTML = "new text";
+
+        }
+
+        function changeToUpperCase() {
+            const input = document.querySelector("input");
+            input.value = input.value.toUpperCase();
+        }
+    </script>
+</body>
+
+</html>
